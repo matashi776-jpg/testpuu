@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="Puur Antwerp - Premium Cleaning and Plumbing Services. Games, multi-language support, and more!">
+    <meta name="author" content="Puur Antwerp Team">
+    <meta name="keywords" content="cleaning services, steam cleaning, plumbing, games, multi-language, tips, articles">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="robots" content="index, follow">
+    <meta name="og:title" content="Puur Antwerp | Premium Services">
+    <meta name="og:description" content="Your destination for premium cleaning, interactive fun, and expert services!">
+    <meta name="og:image" content="https://via.placeholder.com/400x300?text=Puur+Antwerp">
+    <meta name="og:url" content="https://matashi776-jpg.github.io/testpuur/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./images/favicon.png" type="image/png">
+    <link rel="canonical" href="https://matashi776-jpg.github.io/testpuur/">
+    <title>Puur Antwerp | Premium Services</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="data.js" as="script">
+    <link rel="preload" href="script.js" as="script">
+
+    <!-- Styles -->
+    <style>
+        /* Reset and Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Comfortaa', sans-serif;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #f9f9f9 0%, #e8f5e8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        button, a {
+            transition: all 0.3s ease;
+        }
+
+        button:focus, a:focus {
+            outline: 2px solid #6366f1;
+            outline-offset: 2px;
+        }
+
+        /* Layout Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #6366f1, #61dafb);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .button:active {
+            transform: scale(0.95);
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #6366f1;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1rem;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            background: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active {
+            border-color: #6366f1;
+            background: #6366f1;
+            color: white;
+        }
+
+        .nav-btn:hover {
+            border-color: #6366f1;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            background: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            border-color: #6366f1;
+            background: #6366f1;
+            color: white;
+        }
+
+        .lang-btn:hover {
+            border-color: #6366f1;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin: 1rem 0;
+        }
+
+        /* Forms */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        label {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        input, select, textarea {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem 0;
+            text-align: center;
+            color: #666;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a1a1a;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 10000;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .lang-switcher {
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .glass {
+                padding: 1.5rem;
+            }
+
+            .floating-whatsapp {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                text-align: center;
+            }
+
+            nav, .lang-switcher {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-btn, .lang-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .glass {
+                padding: 1rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .floating-whatsapp, nav, .lang-switcher {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <div class="container header-content">
+            <a href="#home" class="logo" aria-label="Puur Antwerp Home">🫧 Puur Antwerp</a>
+            <nav role="navigation" aria-label="Main Navigation">
+                <button class="nav-btn active" onclick="navigatePage('home')" aria-label="Go to Home">Home</button>
+                <button class="nav-btn" onclick="navigatePage('services')" aria-label="Go to Services">Services</button>
+                <button class="nav-btn" onclick="navigatePage('games')" aria-label="Go to Games">Games</button>
+                <button class="nav-btn" onclick="navigatePage('leaderboard')" aria-label="Go to Leaderboard">Leaderboard</button>
+                <button class="nav-btn" onclick="navigatePage('contact')" aria-label="Go to Contact">Contact</button>
+            </nav>
+            <div class="lang-switcher" role="group" aria-label="Language Selection">
+                <button class="lang-btn active" onclick="setLanguage('nl')" aria-label="Switch to Dutch">NL</button>
+                <button class="lang-btn" onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+                <button class="lang-btn" onclick="setLanguage('ru')" aria-label="Switch to Russian">RU</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" role="main">
+        <!-- HOME PAGE -->
+        <section id="home" class="page active" aria-labelledby="home-title">
+            <h1 id="home-title">🌿 Welcome to Puur Antwerp</h1>
+            <p>Your destination for premium cleaning, interactive fun, and expert services! Discover our wide range of professional cleaning solutions, play engaging games, and explore tips and articles to keep your space spotless.</p>
+            <img src="https://via.placeholder.com/400x300?text=Puur+Antwerp" alt="Puur Antwerp cleaning services banner showcasing professional cleaning equipment and happy customers" loading="lazy">
+            <p>At Puur Antwerp, we pride ourselves on eco-friendly practices, expert craftsmanship, and customer satisfaction. Whether it's steam cleaning, plumbing emergencies, or office maintenance, we've got you covered.</p>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section id="services" class="page" aria-labelledby="services-title">
+            <h1 id="services-title">💼 Our Services</h1>
+            <p>Explore our comprehensive range of cleaning and maintenance services tailored to your needs. From residential deep cleans to commercial spaces, we ensure top-quality results every time.</p>
+            <div id="services-list" aria-live="polite">Loading services...</div>
+            <p>For custom quotes or urgent requests, use our calculator or contact us directly. All services come with a satisfaction guarantee.</p>
+        </section>
+
+        <!-- GAMES PAGE -->
+        <section id="games" class="page" aria-labelledby="games-title">
+            <h1 id="games-title">🎮 Fun Games</h1>
+            <p>Dive into interactive games while learning about cleaning! Play Bubble Pop to relax and unwind, or try Cat Clicker for some feline fun. Scores are saved locally for your enjoyment.</p>
+            <button class="button" onclick="startBubblePopGame()" aria-label="Start Bubble Pop Game">🫧 Play Bubble Pop!</button>
+            <button class="button" onclick="startCatClickerGame()" aria-label="Start Cat Clicker Game">🐱 Play Cat Clicker!</button>
+            <p>Games are designed to be accessible and fun for all ages. Enjoy responsibly!</p>
+        </section>
+
+        <!-- LEADERBOARD -->
+        <section id="leaderboard" class="page" aria-labelledby="leaderboard-title">
+            <h1 id="leaderboard-title">🏆 Leaderboard</h1>
+            <p>See the top scores from our games! Compete with friends and family to climb the ranks. Scores are stored locally on your device.</p>
+            <div id="leaderboard-scores" aria-live="polite" style="padding: 1rem;">Loading scores...</div>
+            <p>Play more games to improve your ranking. Remember, it's all about having fun!</p>
+        </section>
+
+        <!-- CALCULATOR PAGE -->
+        <section id="calculator" class="page" aria-labelledby="calculator-title">
+            <h1 id="calculator-title">Price Calculator</h1>
+            <p>Use our interactive calculator to estimate costs for your cleaning needs. Select a service, enter hours, and get instant pricing with discounts.</p>
+            <form aria-label="Service Price Calculator">
+                <label for="service-type">Select Service:</label>
+                <select id="service-type" aria-describedby="service-help">
+                    <option value="85">Steam Cleaning</option>
+                    <option value="120">Emergency Plumber</option>
+                    <option value="45">Office Cleaning</option>
+                    <option value="35">Home Cleaning</option>
+                    <option value="55">Horeca Cleaning</option>
+                    <option value="65">Mattress Cleaning</option>
+                    <option value="95">Windows Cleaning</option>
+                    <option value="75">Carpet Cleaning</option>
+                    <option value="95">Post Renovation Cleaning</option>
+                </select>
+                <small id="service-help">Choose the service you need for accurate pricing.</small>
+                <label for="hours-count">Hours (1-100):</label>
+                <input id="hours-count" type="number" min="1" max="100" value="1" aria-describedby="hours-help">
+                <small id="hours-help">Enter the number of hours required. Discounts apply for longer durations.</small>
+                <p>Total: €<span id="total-price">85</span> <span id="discount-info"></span></p>
+                <button type="button" class="button" onclick="contactViaWhatsApp()" aria-label="Contact via WhatsApp for order">📞 Order via WhatsApp</button>
+            </form>
+            <p>Get personalized quotes and book services effortlessly. All calculations are estimates; contact us for exact pricing.</p>
+        </section>
+
+        <!-- GALLERY PAGE -->
+        <section id="gallery" class="page" aria-labelledby="gallery-title">
+            <h1 id="gallery-title">Gallery</h1>
+            <p>Before and after transformations showcasing our expertise. See the difference professional cleaning makes!</p>
+            <div id="gallery-list" aria-live="polite"></div>
+            <p>These images demonstrate our commitment to excellence. Ready to see similar results in your space?</p>
+        </section>
+
+        <!-- EXPERTISE PAGE -->
+        <section id="expertise" class="page" aria-labelledby="expertise-title">
+            <h1 id="expertise-title">Expertise</h1>
+            <p>Learn about our team's qualifications, eco-friendly methods, and proven track record. Trust the professionals.</p>
+            <div id="expertise-list" aria-live="polite"></div>
+            <p>With years of experience, we deliver reliable, high-quality service every time.</p>
+        </section>
+
+        <!-- REVIEWS PAGE -->
+        <section id="reviews" class="page" aria-labelledby="reviews-title">
+            <h1 id="reviews-title">Reviews</h1>
+            <p>Hear from satisfied customers about their experiences with Puur Antwerp. Real feedback, real results.</p>
+            <div id="reviews-list" aria-live="polite"></div>
+            <p>Join thousands of happy clients. Your satisfaction is our priority!</p>
+        </section>
+
+        <!-- ARTICLES PAGE -->
+        <section id="articles" class="page" aria-labelledby="articles-title">
+            <h1 id="articles-title">Articles</h1>
+            <p>Educational content on cleaning tips, maintenance advice, and industry insights. Stay informed and spotless.</p>
+            <div id="articles-list" aria-live="polite"></div>
+            <p>Explore our blog for more tips and tricks. Knowledge is power—especially when it comes to cleanliness!</p>
+        </section>
+
+        <!-- TIPS PAGE -->
+        <section id="tips" class="page" aria-labelledby="tips-title">
+            <h1 id="tips-title">Tips</h1>
+            <p>Quick, practical tips for maintaining a clean home or office. Refresh your knowledge daily!</p>
+            <div id="tip-box" aria-live="polite"></div>
+            <button class="button" onclick="showRandomTip()" aria-label="Get a new random tip">🔄 New Tip</button>
+            <p>These tips are based on professional cleaning best practices. Implement them for a healthier space.</p>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="page" aria-labelledby="contact-title">
+            <h1 id="contact-title">📞 Contact Us</h1>
+            <p>Ready to get started? Reach out for quotes, bookings, or questions. We're here to help!</p>
+            <form id="contact-form" aria-label="Contact Form">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" required aria-describedby="name-help">
+                <small id="name-help">Enter your full name for personalized service.</small>
+                <label for="email">Email:</label>
+                <input type="email" id="email" required aria-describedby="email-help">
+                <small id="email-help">We'll use this to respond to your inquiry.</small>
+                <label for="message">Message:</label>
+                <textarea id="message" required aria-describedby="message-help"></textarea>
+                <small id="message-help">Describe your needs or questions in detail.</small>
+                <button type="submit" class="button" aria-label="Send your message">📤 Send Inquiry</button>
+            </form>
+            <p>Prefer to chat? Use our WhatsApp button or call us directly. We respond quickly to all inquiries.</p>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2026 Puur Antwerp. All rights reserved.</p>
+        <p>Made with ❤️ by Our Team. Follow us on social media for more tips!</p>
+    </footer>
+
+    <a href="https://wa.me/32495821500" class="floating-whatsapp" aria-label="Contact us on WhatsApp" target="_blank" rel="noopener">
+        💬
+    </a>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="calculator-enhanced.js"></script>
+    <script src="tips.js"></script>
+    <script src="articles.js"></script>
+    <script src="cats-animated.js"></script>
+    <script src="bubbles-enhanced.js"></script>
+    <script src="mini-games.js"></script>
+    <script src="game-bubbles.js"></script>
+    <script src="leaderboard.js"></script>
+    <script src="contact.js"></script>
+
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Puur Antwerp",
+        "description": "Premium Cleaning and Plumbing Services",
+        "url": "https://matashi776-jpg.github.io/testpuur/",
+        "logo": "https://via.placeholder.com/400x300?text=Puur+Antwerp",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+32495821500",
+            "contactType": "Customer Service",
+            "availableLanguage": ["Dutch", "English", "Russian"]
+        },
+        "sameAs": []
+    }
+    </script>
+</body>
+</html>
